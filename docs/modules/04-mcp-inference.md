@@ -44,7 +44,7 @@ All 4 are thin HTTP clients to the retrieval service. The MCP server holds no st
 The wrapper (port 8004) exists for three reasons:
 
 1. **Auth normalisation** — downstream services pass `local-dev` as the API key; the wrapper holds the real vLLM key and passes it upstream
-2. **Future Bedrock fallback** — if vLLM is unreachable, route to `anthropic.claude-3-5-sonnet-20241022-v2:0` via Bedrock (wired in Module 6)
+2. **Future Bedrock fallback** — if vLLM is unreachable, route to `anthropic.claude-3-5-sonnet-20241022-v2:0` via Bedrock (planned, not currently wired)
 3. **Metrics surface** — emit OTel spans per LLM call (input/output tokens, latency) without polluting agent code
 
 ## vLLM on EC2 Spot

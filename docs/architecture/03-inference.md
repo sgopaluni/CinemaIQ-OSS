@@ -71,7 +71,7 @@ vllm serve google/gemma-4-E4B-it \
 
 The wrapper exists to:
 1. **Normalise auth** — downstream services pass a single `local-dev` key; the wrapper holds the real vLLM key
-2. **Future Bedrock fallback** — if vLLM is unreachable, the wrapper can reroute to `anthropic.claude-3-5-sonnet-20241022-v2:0` via AWS Bedrock (not wired in Phase 3, ready in Phase 6)
+2. **Future Bedrock fallback** — if vLLM is unreachable, the wrapper can reroute to `anthropic.claude-3-5-sonnet-20241022-v2:0` via AWS Bedrock (planned, not currently wired)
 3. **Metrics surface** — OpenTelemetry spans per LLM call without polluting agent code
 
 ## Alternatives Considered
@@ -88,7 +88,7 @@ Easiest to operate but requires an NGC API key, is not fully open-source, and la
 ### Amazon Bedrock (fully managed)
 Zero ops cost; used as fallback. Main drawbacks: latency (100–300 ms cold), per-token pricing at scale, and no control over model version or quantisation.
 
-## HPA on vllm_requests_running (Phase 6)
+## HPA on vllm_requests_running
 
 In the EKS deployment, the Horizontal Pod Autoscaler targets the Prometheus custom metric
 `vllm:num_requests_running` (exposed by vLLM's `/metrics` endpoint). Scale-out triggers at

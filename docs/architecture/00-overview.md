@@ -1,7 +1,5 @@
 # 00 — System overview
 
-> TODO (Phase 7): full system context diagram, request lifecycle, deployment topology, and quality attributes.
-
 This document will cover:
 
 - C4-style system context and container diagrams.

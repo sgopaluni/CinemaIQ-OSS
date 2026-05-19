@@ -7,11 +7,7 @@
 
 ## Context and Problem Statement
 
-> TODO (Phase 7): write the full ADR. Capture the comparison against AutoGen, CrewAI, and vanilla LangChain agents — including state-machine semantics, observability story, and deployment surface — and explain why LangGraph wins for the CinemaIQ multi-agent use case.
-
-## Decision Drivers
-
-- TODO
+CinemaIQ needs an orchestration framework for its multi-agent system (Supervisor + Researcher + Critic + Recommender). The framework must support cyclic state machines, checkpointed state, and clean integration with structured tracing.
 
 ## Considered Options
 
@@ -22,7 +18,7 @@
 
 ## Decision Outcome
 
-Chosen option: "LangGraph", because {TODO}.
+Chosen option: "LangGraph".
 
 ## Links
 

@@ -8,9 +8,9 @@ CinemaIQ uses [MADR](https://adr.github.io/madr/) v3.0.0 for ADRs. Every archite
 |---|---|---|
 | [0001](./0001-langgraph-over-autogen.md) | Proposed | LangGraph as the agent-orchestration framework |
 | [0002](./0002-vllm-as-default-server.md) | Proposed | vLLM as the default inference server |
-| [0003](./0003-managed-nodegroups-over-karpenter.md) | Proposed | EKS managed node groups (no Karpenter) in the 7-day scope |
+| [0003](./0003-managed-nodegroups-over-karpenter.md) | Proposed | EKS managed node groups over Karpenter |
 
-> Status moves from `Proposed` → `Accepted` once the corresponding phase ships.
+> Status moves from `Proposed` → `Accepted` once the decision is implemented in the codebase.
 
 ## Template
 

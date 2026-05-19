@@ -1,4 +1,4 @@
-# EKS managed node groups (no Karpenter) in the 7-day scope
+# EKS managed node groups over Karpenter
 
 - Status: proposed
 - Date: 2026-05-16
@@ -7,13 +7,13 @@
 
 ## Context and Problem Statement
 
-> TODO (Phase 7): Justify shipping managed node groups (one CPU, one GPU) in the 7-day build, with Karpenter as documented future work. Capture the tradeoffs vs Cluster Autoscaler and Karpenter, and the migration path.
+The reference EKS deployment needs predictable node provisioning for CPU and GPU workloads with minimal operational overhead. Karpenter's value compounds with scale and instance-type diversity, which the reference workload does not exercise.
 
 ## Decision Drivers
 
-- 7-day scope: time-to-screenshot matters more than steady-state cost.
-- GPU node provisioning needs to be predictable for the demo.
-- Karpenter's value compounds with scale and bin-packing diversity, which the demo workload lacks.
+- Predictable GPU node provisioning for the demo.
+- Minimal operational overhead in the reference deployment.
+- Karpenter's bin-packing benefits compound with scale, which the demo workload lacks.
 
 ## Considered Options
 
@@ -23,7 +23,7 @@
 
 ## Decision Outcome
 
-Chosen option: "Managed node groups", because {TODO}.
+Chosen option: "Managed node groups", with Karpenter documented as future work once workload diversity justifies it.
 
 ## Links
 

@@ -1,7 +1,5 @@
 # 04 — Evaluation
 
-> TODO (Phase 7): RAGAS metrics, LLM-as-judge methodology, golden dataset design, CI gating thresholds.
-
 This document will cover:
 
 - RAGAS metrics in use: faithfulness, context precision, context recall, answer relevance — what each catches and what each misses.

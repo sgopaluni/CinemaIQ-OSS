@@ -1,7 +1,5 @@
 # 01 — RAG design
 
-> TODO (Phase 7): hybrid retrieval architecture, embedding model selection, reranker tradeoffs, query rewriting strategy, metadata-filter taxonomy, and chunk-size experiments.
-
 This document will cover:
 
 - Hybrid retrieval (BM25 + dense) fusion strategy and weighting.

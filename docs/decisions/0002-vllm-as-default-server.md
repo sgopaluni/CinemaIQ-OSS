@@ -7,11 +7,7 @@
 
 ## Context and Problem Statement
 
-> TODO (Phase 7): Compare vLLM against TGI, Triton + TensorRT-LLM, and NIM. Justify vLLM as the default for the reference architecture while keeping Bedrock as the managed fallback.
-
-## Decision Drivers
-
-- TODO
+CinemaIQ needs a self-hostable, OpenAI-compatible inference server for the local and reference deployments, with a managed fallback for resilience.
 
 ## Considered Options
 
@@ -23,7 +19,7 @@
 
 ## Decision Outcome
 
-Chosen option: "vLLM with Bedrock fallback", because {TODO}.
+Chosen option: "vLLM with Bedrock fallback".
 
 ## Links
 

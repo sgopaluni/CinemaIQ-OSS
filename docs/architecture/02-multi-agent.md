@@ -1,7 +1,5 @@
 # 02 — Multi-agent orchestration
 
-> TODO (Phase 7): LangGraph state graph, A2A envelope schema, tool registry, failure-handling and turn-budget strategy.
-
 This document will cover:
 
 - The LangGraph state graph: Supervisor + Researcher + Critic + Recommender.

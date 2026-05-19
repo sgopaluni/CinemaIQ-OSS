@@ -1,7 +1,5 @@
 # 05 — Cloud deployment
 
-> TODO (Phase 6): EKS topology, IRSA mapping, GPU node group, ALB ingress, ESO integration, HPA, autoscaling, Azure/GCP equivalents.
-
 This document will cover:
 
 - AWS reference deployment: VPC (3 AZ, public/private), EKS with managed node groups (CPU + GPU), ECR, IRSA, ALB ingress, Secrets Manager + ESO.
