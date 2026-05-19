@@ -14,20 +14,19 @@ from __future__ import annotations
 
 from typing import Any
 
-from langgraph.graph import END, StateGraph
 from langgraph.checkpoint.memory import MemorySaver
-
-from cinemaiq.core import get_logger
+from langgraph.graph import END, StateGraph
 
 from cinemaiq.agents.adapters.inference import build_llm_client
 from cinemaiq.agents.adapters.retrieval import RetrievalAdapter
-from cinemaiq.agents.specialists import supervisor as sup_mod
-from cinemaiq.agents.specialists import researcher as res_mod
-from cinemaiq.agents.specialists import recommender as rec_mod
 from cinemaiq.agents.specialists import critic as crit_mod
 from cinemaiq.agents.specialists import parametric as param_mod
+from cinemaiq.agents.specialists import recommender as rec_mod
+from cinemaiq.agents.specialists import researcher as res_mod
+from cinemaiq.agents.specialists import supervisor as sup_mod
 from cinemaiq.agents.specialists.recommender import build_citations
 from cinemaiq.agents.state import AgentState, FinalAnswer, envelope
+from cinemaiq.core import get_logger
 
 logger = get_logger(__name__)
 
@@ -39,7 +38,11 @@ def _emitter_node(state: AgentState) -> dict[str, Any]:
     hits = state.get("retrieved", [])
     critique = state.get("critique")
     answer_source = state.get("answer_source", "retrieved")
-    abstained = draft == "" or (critique is not None and not critique.is_grounded and state.get("turn", 0) >= state.get("max_turns", 8))
+    abstained = draft == "" or (
+        critique is not None
+        and not critique.is_grounded
+        and state.get("turn", 0) >= state.get("max_turns", 8)
+    )
 
     if abstained:
         answer = "I was unable to find sufficient grounded information to answer this question."
@@ -52,7 +55,7 @@ def _emitter_node(state: AgentState) -> dict[str, Any]:
         answer=answer,
         citations=build_citations(hits) if source == "retrieved" else [],
         abstained=abstained,
-        source=source,  # type: ignore[arg-type]
+        source=source,
         diagnostics={
             "turns": state.get("turn", 0),
             "hits": len(hits),
@@ -93,7 +96,7 @@ def build_graph(
     crit_mod.set_llm(llm)
     param_mod.set_llm(llm)
 
-    g: StateGraph = StateGraph(AgentState)
+    g: StateGraph[AgentState] = StateGraph(AgentState)
 
     g.add_node("supervisor", sup_mod.supervisor_node)
     g.add_node("researcher", res_mod.researcher_node)

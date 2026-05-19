@@ -39,7 +39,9 @@ OutOpt = Annotated[Path, typer.Option("--out", help="Markdown report output path
 RetrievalOpt = Annotated[str, typer.Option("--retrieval-url", help="Retrieval service base URL.")]
 TopKOpt = Annotated[int, typer.Option("--top-k", min=1, max=50)]
 CandidatesKOpt = Annotated[int, typer.Option("--candidates-k", min=1, max=200)]
-WithLLMOpt = Annotated[bool, typer.Option("--with-llm/--no-llm", help="Score RAGAS metrics via LLM judge.")]
+WithLLMOpt = Annotated[
+    bool, typer.Option("--with-llm/--no-llm", help="Score RAGAS metrics via LLM judge.")
+]
 InferenceOpt = Annotated[
     str | None,
     typer.Option(

@@ -43,7 +43,9 @@ def score_retrieval(
         # Out-of-scope: ideally the system returns nothing. Treat any hit as
         # a soft miss but don't divide by zero on recall.
         empty_is_correct = 1.0 if not hit_movie_ids_in_rank_order[:k] else 0.0
-        return RetrievalScore(recall_at_k=empty_is_correct, mrr=empty_is_correct, hit_at_k=empty_is_correct)
+        return RetrievalScore(
+            recall_at_k=empty_is_correct, mrr=empty_is_correct, hit_at_k=empty_is_correct
+        )
 
     expected = set(expected_movie_ids)
     top_k = hit_movie_ids_in_rank_order[:k]

@@ -27,7 +27,7 @@ jobs:
         run: uv python install 3.11
 
       - name: Sync workspace
-        run: uv sync --all-packages --frozen || uv sync --all-packages
+        run: uv sync --all-packages --extra dev --frozen || uv sync --all-packages --extra dev
 
       - name: Ruff (lint + format check)
         run: |

@@ -62,7 +62,7 @@ def test_out_of_scope_penalises_hits() -> None:
 def test_aggregate_means_across_questions() -> None:
     scores = [
         score_retrieval(["m1"], ["m1"], k=5),  # 1.0
-        score_retrieval(["m1"], ["x"], k=5),   # 0.0
+        score_retrieval(["m1"], ["x"], k=5),  # 0.0
     ]
     agg = aggregate(scores)
     assert agg.recall_at_k == 0.5

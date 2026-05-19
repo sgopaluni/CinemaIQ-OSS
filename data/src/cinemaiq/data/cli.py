@@ -36,6 +36,7 @@ def _root() -> None:
     only ``ingest`` is implemented. Future phases add ``validate``, ``stats``, etc.
     """
 
+
 SourceOpt = Annotated[
     str,
     typer.Option(
@@ -105,7 +106,14 @@ def _load_movies(*, source: str, limit: int, settings: DataSettings) -> Iterable
             raise typer.BadParameter(
                 "TMDB_API_KEY is not set. Add it to .env or use --source samples."
             )
-        return asyncio.run(_load_tmdb(api_key=settings.tmdb_api_key, limit=limit, base_url=settings.tmdb_api_base_url, rate=settings.tmdb_rate_limit_per_sec))
+        return asyncio.run(
+            _load_tmdb(
+                api_key=settings.tmdb_api_key,
+                limit=limit,
+                base_url=settings.tmdb_api_base_url,
+                rate=settings.tmdb_rate_limit_per_sec,
+            )
+        )
     raise typer.BadParameter(f"Unknown source '{source}'. Use samples | tmdb | imdb.")
 
 

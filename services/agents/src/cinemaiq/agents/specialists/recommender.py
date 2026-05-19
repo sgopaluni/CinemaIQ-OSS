@@ -2,13 +2,11 @@
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
+from cinemaiq.agents.state import AgentState, Critique, envelope
 from cinemaiq.core import Citation, RetrievalHit, get_logger
 from cinemaiq.llm_clients import ChatLLM, ChatMessage
-
-from cinemaiq.agents.state import AgentState, Critique, envelope
 
 logger = get_logger(__name__)
 
@@ -16,7 +14,7 @@ _llm: ChatLLM | None = None
 
 
 def set_llm(llm: ChatLLM) -> None:
-    global _llm  # noqa: PLW0603
+    global _llm
     _llm = llm
 
 
@@ -68,7 +66,7 @@ async def recommender_node(state: AgentState) -> dict[str, Any]:
     try:
         response = await llm.chat(messages, temperature=0.3, max_tokens=512)
         draft = response.content.strip()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("recommender.llm_error", error=str(exc))
         draft = "I encountered an error generating a response."
 
@@ -89,7 +87,9 @@ def _format_passages(hits: list[RetrievalHit]) -> str:
         return "(no passages retrieved)"
     parts = []
     for i, h in enumerate(hits[:8], 1):
-        parts.append(f"[{i}] movie_id={h.chunk.movie_id!r}  section={h.chunk.section}\n{h.chunk.text}")
+        parts.append(
+            f"[{i}] movie_id={h.chunk.movie_id!r}  section={h.chunk.section}\n{h.chunk.text}"
+        )
     return "\n\n".join(parts)
 
 

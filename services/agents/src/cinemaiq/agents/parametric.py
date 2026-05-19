@@ -13,10 +13,9 @@ from __future__ import annotations
 
 from typing import Any
 
+from cinemaiq.agents.state import AgentState, envelope
 from cinemaiq.core import get_logger
 from cinemaiq.llm_clients import ChatLLM, ChatMessage
-
-from cinemaiq.agents.state import AgentState, envelope
 
 logger = get_logger(__name__)
 
@@ -24,7 +23,7 @@ _llm: ChatLLM | None = None
 
 
 def set_llm(llm: ChatLLM) -> None:
-    global _llm  # noqa: PLW0603
+    global _llm
     _llm = llm
 
 
@@ -69,7 +68,7 @@ async def parametric_node(state: AgentState) -> dict[str, Any]:
     try:
         response = await llm.chat(messages, temperature=0.4, max_tokens=512)
         draft = response.content.strip()
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("parametric.llm_error", error=str(exc))
         draft = "I encountered an error while generating a response from general knowledge."
 

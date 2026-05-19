@@ -21,9 +21,7 @@ if TYPE_CHECKING:  # pragma: no cover
 logger = get_logger(__name__)
 
 # bge-* models like an instruction prefix on the query side, NOT the passage side.
-_BGE_QUERY_PREFIX = (
-    "Represent this sentence for searching relevant passages: "
-)
+_BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 class SentenceTransformersEmbedder:

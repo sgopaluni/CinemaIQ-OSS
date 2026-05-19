@@ -5,10 +5,9 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from cinemaiq.agents.state import AgentState, Critique, envelope
 from cinemaiq.core import RetrievalHit, get_logger
 from cinemaiq.llm_clients import ChatLLM, ChatMessage
-
-from cinemaiq.agents.state import AgentState, Critique, envelope
 
 logger = get_logger(__name__)
 
@@ -16,7 +15,7 @@ _llm: ChatLLM | None = None
 
 
 def set_llm(llm: ChatLLM) -> None:
-    global _llm  # noqa: PLW0603
+    global _llm
     _llm = llm
 
 
@@ -47,7 +46,10 @@ async def critic_node(state: AgentState) -> dict[str, Any]:
 
     if not draft:
         logger.warning("critic.no_draft", cid=cid)
-        return {"critique": Critique(is_grounded=False, issues=["no draft answer"]), "transcript": []}
+        return {
+            "critique": Critique(is_grounded=False, issues=["no draft answer"]),
+            "transcript": [],
+        }
 
     if llm is None:
         # No LLM — assume grounded so we don't loop forever
@@ -86,11 +88,13 @@ async def critic_node(state: AgentState) -> dict[str, Any]:
             issues=data.get("issues", []),
             confidence=float(data.get("confidence", 0.8)),
         )
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.warning("critic.parse_error", error=str(exc))
         critique = Critique(is_grounded=True, issues=[], confidence=0.5)
 
-    logger.info("critic.verdict", grounded=critique.is_grounded, issues=len(critique.issues), cid=cid)
+    logger.info(
+        "critic.verdict", grounded=critique.is_grounded, issues=len(critique.issues), cid=cid
+    )
 
     msg = envelope(
         from_agent="critic",
@@ -106,6 +110,5 @@ def _format_passages(hits: list[RetrievalHit]) -> str:
     if not hits:
         return "(no passages)"
     return "\n\n".join(
-        f"[{i}] {h.chunk.movie_id}: {h.chunk.text[:300]}"
-        for i, h in enumerate(hits[:6], 1)
+        f"[{i}] {h.chunk.movie_id}: {h.chunk.text[:300]}" for i, h in enumerate(hits[:6], 1)
     )

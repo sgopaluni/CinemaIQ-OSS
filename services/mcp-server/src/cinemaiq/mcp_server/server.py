@@ -16,10 +16,11 @@ from __future__ import annotations
 
 import asyncio
 import os
+from typing import Any
 
+from mcp import types
 from mcp.server import Server
 from mcp.server.stdio import stdio_server
-from mcp import types
 
 from cinemaiq.core import configure_logging, get_logger
 from cinemaiq.mcp_server.tools.definitions import TOOL_DEFS, MovieToolHandler
@@ -30,13 +31,13 @@ mcp_app = Server("cinemaiq-movies")
 _handler: MovieToolHandler | None = None
 
 
-@mcp_app.list_tools()
+@mcp_app.list_tools()  # type: ignore[no-untyped-call, untyped-decorator]
 async def list_tools() -> list[types.Tool]:
     return TOOL_DEFS
 
 
-@mcp_app.call_tool()
-async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
+@mcp_app.call_tool()  # type: ignore[untyped-decorator]
+async def call_tool(name: str, arguments: dict[str, Any]) -> list[types.TextContent]:
     global _handler
     if _handler is None:
         raise RuntimeError("handler not initialized")

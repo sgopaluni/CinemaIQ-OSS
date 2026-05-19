@@ -18,7 +18,7 @@ logger = get_logger(__name__)
 class _NoOpTracer:
     """Drop-in replacement when Langfuse is not configured."""
 
-    def trace(self, **_: Any) -> "_NoOpSpan":  # noqa: ANN401
+    def trace(self, **_: Any) -> _NoOpSpan:
         return _NoOpSpan()
 
     def flush(self) -> None:
@@ -26,10 +26,10 @@ class _NoOpTracer:
 
 
 class _NoOpSpan:
-    def span(self, **_: Any) -> "_NoOpSpan":  # noqa: ANN401
+    def span(self, **_: Any) -> _NoOpSpan:
         return self
 
-    def generation(self, **_: Any) -> "_NoOpSpan":  # noqa: ANN401
+    def generation(self, **_: Any) -> _NoOpSpan:
         return self
 
     def update(self, **_: Any) -> None:
@@ -38,7 +38,7 @@ class _NoOpSpan:
     def end(self, **_: Any) -> None:
         pass
 
-    def __enter__(self) -> "_NoOpSpan":
+    def __enter__(self) -> _NoOpSpan:
         return self
 
     def __exit__(self, *_: Any) -> None:
@@ -50,14 +50,14 @@ def build_tracer(
     host: str,
     public_key: str | None,
     secret_key: str | None,
-    service_name: str = "agents",
+    _service_name: str = "agents",
 ) -> Any:
     if not public_key or not secret_key:
         logger.info("langfuse.disabled", reason="no credentials")
         return _NoOpTracer()
 
     try:
-        from langfuse import Langfuse  # type: ignore[import-untyped]
+        from langfuse import Langfuse
 
         client = Langfuse(
             host=host,

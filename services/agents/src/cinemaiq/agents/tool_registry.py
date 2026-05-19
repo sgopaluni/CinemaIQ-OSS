@@ -15,8 +15,9 @@ from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 from typing import Any
 
-from cinemaiq.core import get_logger
 from pydantic import BaseModel
+
+from cinemaiq.core import get_logger
 
 logger = get_logger(__name__)
 
@@ -29,7 +30,7 @@ class ToolSpec:
 
     name: str
     description: str
-    parameters: dict[str, Any]            # JSON schema
+    parameters: dict[str, Any]  # JSON schema
     fn: ToolFn
     tags: list[str] = field(default_factory=list)
 

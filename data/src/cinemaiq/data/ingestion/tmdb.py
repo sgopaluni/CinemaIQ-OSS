@@ -21,11 +21,25 @@ logger = get_logger(__name__)
 
 # TMDb genre id → name (subset; full list is fetched lazily in Phase 2).
 _GENRE_FALLBACK: dict[int, str] = {
-    28: "Action", 12: "Adventure", 16: "Animation", 35: "Comedy",
-    80: "Crime", 99: "Documentary", 18: "Drama", 10751: "Family",
-    14: "Fantasy", 36: "History", 27: "Horror", 10402: "Music",
-    9648: "Mystery", 10749: "Romance", 878: "Science Fiction",
-    10770: "TV Movie", 53: "Thriller", 10752: "War", 37: "Western",
+    28: "Action",
+    12: "Adventure",
+    16: "Animation",
+    35: "Comedy",
+    80: "Crime",
+    99: "Documentary",
+    18: "Drama",
+    10751: "Family",
+    14: "Fantasy",
+    36: "History",
+    27: "Horror",
+    10402: "Music",
+    9648: "Mystery",
+    10749: "Romance",
+    878: "Science Fiction",
+    10770: "TV Movie",
+    53: "Thriller",
+    10752: "War",
+    37: "Western",
 }
 
 
@@ -111,7 +125,9 @@ class TMDbClient:
             original_title=raw.get("original_title"),
             release_date=release,
             year=release.year if release else None,
-            genres=[_GENRE_FALLBACK[gid] for gid in raw.get("genre_ids", []) if gid in _GENRE_FALLBACK],
+            genres=[
+                _GENRE_FALLBACK[gid] for gid in raw.get("genre_ids", []) if gid in _GENRE_FALLBACK
+            ],
             overview=raw.get("overview"),
             rating=raw.get("vote_average"),
             vote_count=raw.get("vote_count"),

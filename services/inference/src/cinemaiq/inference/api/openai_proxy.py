@@ -20,7 +20,7 @@ logger = get_logger(__name__)
 
 
 def _get_upstream(request: Request) -> VLLMUpstream:
-    upstream = getattr(request.app.state, "vllm_upstream", None)
+    upstream: VLLMUpstream | None = getattr(request.app.state, "vllm_upstream", None)
     if upstream is None:
         raise HTTPException(503, "vLLM upstream not configured")
     return upstream

@@ -28,9 +28,13 @@ def test_empty_index_returns_no_hits() -> None:
 @pytest.mark.unit
 def test_bm25_ranks_relevant_chunk_first() -> None:
     chunks = [
-        MovieChunk(chunk_id="a", movie_id="m1", text="Inception is a Christopher Nolan film about dreams"),
+        MovieChunk(
+            chunk_id="a", movie_id="m1", text="Inception is a Christopher Nolan film about dreams"
+        ),
         MovieChunk(chunk_id="b", movie_id="m2", text="The Matrix is a 1999 science fiction film"),
-        MovieChunk(chunk_id="c", movie_id="m3", text="Pulp Fiction is a Quentin Tarantino crime film"),
+        MovieChunk(
+            chunk_id="c", movie_id="m3", text="Pulp Fiction is a Quentin Tarantino crime film"
+        ),
     ]
     idx = BM25Index.from_chunks(chunks)
     hits = idx.search("Christopher Nolan dreams", top_k=3)

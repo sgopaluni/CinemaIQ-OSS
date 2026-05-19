@@ -7,15 +7,15 @@ All routing logic lives here so it can be unit-tested without spinning up LLMs.
 
 from __future__ import annotations
 
-from cinemaiq.core import get_logger
+from typing import Any
 
 from cinemaiq.agents.state import (
-    AgentState,
     AgentName,
+    AgentState,
     Intent,
-    A2AEnvelope,
     envelope,
 )
+from cinemaiq.core import get_logger
 
 logger = get_logger(__name__)
 
@@ -30,7 +30,7 @@ INTENT_TO_NODE: dict[Intent, str] = {
 }
 
 
-def supervisor_node(state: AgentState) -> dict:
+def supervisor_node(state: AgentState) -> dict[str, Any]:
     """Pure routing — returns a transcript entry + incremented turn count."""
     turn = state.get("turn", 0)
     max_turns = state.get("max_turns", 8)

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 import sys
-from typing import Any
+from typing import Any, cast
 
 import structlog
 
@@ -43,4 +43,6 @@ def configure_logging(*, level: str = "INFO", fmt: str = "pretty") -> None:
 
 def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
     """Return a structlog logger; configure_logging() must have run first."""
-    return structlog.get_logger(name) if name else structlog.get_logger()
+    return cast(
+        structlog.stdlib.BoundLogger, structlog.get_logger(name) if name else structlog.get_logger()
+    )

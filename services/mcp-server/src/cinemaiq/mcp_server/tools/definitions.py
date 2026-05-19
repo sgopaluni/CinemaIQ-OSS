@@ -39,8 +39,11 @@ TOOL_DEFS: list[types.Tool] = [
                 "genre": {"type": "string", "description": "Optional genre filter (e.g. 'Drama')"},
                 "year_gte": {"type": "integer", "description": "Earliest release year (inclusive)"},
                 "year_lte": {"type": "integer", "description": "Latest release year (inclusive)"},
-                "language": {"type": "string", "description": "ISO 639-1 language code (e.g. 'en')"},
-                "rating_gte": {"type": "number", "description": "Minimum average rating (0–10)"},
+                "language": {
+                    "type": "string",
+                    "description": "ISO 639-1 language code (e.g. 'en')",
+                },
+                "rating_gte": {"type": "number", "description": "Minimum average rating (0-10)"},
             },
             "required": ["query"],
         },
@@ -101,6 +104,7 @@ TOOL_DEFS: list[types.Tool] = [
 # Implementations
 # ---------------------------------------------------------------------------
 
+
 class MovieToolHandler:
     """Dispatches MCP tool calls to the retrieval service."""
 
@@ -123,7 +127,7 @@ class MovieToolHandler:
                 result = await self._compare_films(args)
             else:
                 result = {"error": f"unknown tool: {name}"}
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             logger.warning("mcp.tool_error", name=name, error=str(exc))
             result = {"error": str(exc)}
 
@@ -206,8 +210,7 @@ class MovieToolHandler:
         return {
             "movie_id": movie_id,
             "reviews": [
-                {"text": h["chunk"]["text"][:600], "score": h.get("score", 0)}
-                for h in hits
+                {"text": h["chunk"]["text"][:600], "score": h.get("score", 0)} for h in hits
             ],
         }
 

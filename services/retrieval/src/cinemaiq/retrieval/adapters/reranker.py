@@ -82,8 +82,8 @@ class BGEReranker:
         if not documents:
             return []
         model = self._ensure_loaded()
-        pairs = [(query, doc) for doc in documents]
-        raw_scores = model.predict(pairs, show_progress_bar=False)
+        pairs: list[tuple[str, str]] = [(query, doc) for doc in documents]
+        raw_scores = model.predict(pairs, show_progress_bar=False)  # type: ignore[arg-type]
         # Cross-encoders return logits; squash to [0,1] for cross-query comparability.
         scored = [
             RerankResult(index=i, score=_sigmoid(float(s)), text=documents[i])

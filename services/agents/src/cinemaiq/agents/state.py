@@ -13,13 +13,13 @@ A2A envelopes capture **every** inter-agent message so we can:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Annotated, Any, Literal, TypedDict
 from uuid import uuid4
 
-from cinemaiq.core import Citation, RetrievalHit
 from pydantic import BaseModel, Field
 
+from cinemaiq.core import Citation, RetrievalHit
 
 AgentName = Literal["supervisor", "researcher", "recommender", "critic", "user", "system"]
 Intent = Literal[
@@ -41,7 +41,7 @@ class A2AEnvelope(BaseModel):
     to_agent: AgentName
     intent: Intent
     payload: dict[str, Any] = Field(default_factory=dict)
-    ts: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    ts: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class Critique(BaseModel):

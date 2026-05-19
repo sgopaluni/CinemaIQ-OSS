@@ -77,7 +77,9 @@ def render_markdown_report(
             lines.append("**Expected movie ids:** _none (out-of-scope)_")
         if r.rewritten_query and r.rewritten_query != r.item.question:
             lines.append(f"**Rewritten query:** `{r.rewritten_query}`")
-        lines.append(f"**Retrieved (in rank order):** `{', '.join(r.retrieved_movie_ids) or '(none)'}`\n")
+        lines.append(
+            f"**Retrieved (in rank order):** `{', '.join(r.retrieved_movie_ids) or '(none)'}`\n"
+        )
         lines.append(
             f"- recall@{config.top_k}: {r.retrieval.recall_at_k:.3f} &nbsp;|&nbsp; "
             f"MRR: {r.retrieval.mrr:.3f} &nbsp;|&nbsp; hit: {int(r.retrieval.hit_at_k)}"

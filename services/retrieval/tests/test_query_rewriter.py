@@ -28,7 +28,10 @@ async def test_llm_rewriter_uses_response_first_line() -> None:
                 "choices": [
                     {
                         "index": 0,
-                        "message": {"role": "assistant", "content": '"Christopher Nolan dream films"\nextra'},
+                        "message": {
+                            "role": "assistant",
+                            "content": '"Christopher Nolan dream films"\nextra',
+                        },
                         "finish_reason": "stop",
                     }
                 ],

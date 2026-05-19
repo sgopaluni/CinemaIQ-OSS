@@ -150,7 +150,5 @@ def build_embedder(
             dim=dim,
         )
     if backend == "bedrock":
-        raise NotImplementedError(
-            "Bedrock embedder lands in Phase 4. Use 'remote' for Phase 2."
-        )
+        raise NotImplementedError("Bedrock embedder lands in Phase 4. Use 'remote' for Phase 2.")
     raise ValueError(f"Unknown embedding backend: {backend}")

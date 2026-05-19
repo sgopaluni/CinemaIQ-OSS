@@ -8,9 +8,8 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field
 
-from cinemaiq.core import get_logger
-
 from cinemaiq.agents.state import FinalAnswer, new_state
+from cinemaiq.core import get_logger
 
 logger = get_logger(__name__)
 
@@ -46,7 +45,7 @@ async def chat(req: ChatRequest, request: Request) -> ChatResponse:
     config = {"configurable": {"thread_id": cid}}
     try:
         final_state: dict[str, Any] = await graph.ainvoke(state, config=config)
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         logger.error("chat.graph_error", cid=cid, error=str(exc))
         raise HTTPException(500, f"agent graph error: {exc}") from exc
 

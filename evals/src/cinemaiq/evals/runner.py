@@ -175,7 +175,10 @@ async def _generate_answer(row: EvalRow, llm: VLLMChatClient) -> str | None:
         resp = await llm.chat(
             [
                 ChatMessage(role="system", content=_ANSWER_SYSTEM_PROMPT),
-                ChatMessage(role="user", content=f"CONTEXT:\n{context_blob}\n\nQUESTION:\n{row.item.question}"),
+                ChatMessage(
+                    role="user",
+                    content=f"CONTEXT:\n{context_blob}\n\nQUESTION:\n{row.item.question}",
+                ),
             ],
             temperature=0.2,
             max_tokens=256,

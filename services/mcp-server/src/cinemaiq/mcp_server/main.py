@@ -62,4 +62,9 @@ def run() -> None:
     import uvicorn
 
     s = get_settings()
-    uvicorn.run("cinemaiq.mcp_server.main:app", host="0.0.0.0", port=s.mcp_server_port, log_config=None)  # noqa: S104
+    uvicorn.run(
+        "cinemaiq.mcp_server.main:app",
+        host="0.0.0.0",  # noqa: S104
+        port=s.mcp_server_port,
+        log_config=None,
+    )

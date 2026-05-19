@@ -23,7 +23,7 @@ logger = get_logger(__name__)
 class SearchRequest:
     query: str
     top_k: int = 10
-    candidates_k: int = 30           # how many to fetch from each retriever before fusion
+    candidates_k: int = 30  # how many to fetch from each retriever before fusion
     filters: dict[str, Any] = field(default_factory=dict)
     rerank: bool = True
     rewrite_query: bool = True
@@ -60,7 +60,9 @@ class SearchPipeline:
         diagnostics: dict[str, Any] = {}
         t0 = time.perf_counter()
 
-        rewritten = await self._rewriter.rewrite(req.query) if req.rewrite_query else req.query.strip()
+        rewritten = (
+            await self._rewriter.rewrite(req.query) if req.rewrite_query else req.query.strip()
+        )
         diagnostics["rewrite_ms"] = round((time.perf_counter() - t0) * 1000, 2)
 
         # BM25 (lexical) — synchronous, in-memory, cheap.

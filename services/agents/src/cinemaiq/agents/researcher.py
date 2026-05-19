@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from cinemaiq.core import RetrievalHit, get_logger
-
 from cinemaiq.agents.adapters.retrieval import RetrievalAdapter
 from cinemaiq.agents.state import AgentState, envelope
+from cinemaiq.core import RetrievalHit, get_logger
 
 logger = get_logger(__name__)
 
@@ -16,7 +15,7 @@ _adapter: RetrievalAdapter | None = None
 
 
 def set_adapter(adapter: RetrievalAdapter) -> None:
-    global _adapter  # noqa: PLW0603
+    global _adapter
     _adapter = adapter
 
 
