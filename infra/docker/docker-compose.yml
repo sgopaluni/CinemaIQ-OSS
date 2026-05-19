@@ -1,0 +1,160 @@
+name: cinemaiq
+
+# Local CinemaIQ stack. Brought up via `make docker-up`. All paths are
+# relative to the repo root because make invokes compose with `-f`.
+
+x-service-defaults: &service-defaults
+  restart: unless-stopped
+  env_file:
+    - ../../.env
+  networks:
+    - cinemaiq
+
+services:
+  # ---- Storage ------------------------------------------------------------
+  qdrant:
+    image: qdrant/qdrant:v1.10.1
+    container_name: cinemaiq-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"   # HTTP API + dashboard
+      - "6334:6334"   # gRPC
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - cinemaiq
+
+  # ---- Langfuse (LLM tracing) + its Postgres -----------------------------
+  langfuse-postgres:
+    image: postgres:16-alpine
+    container_name: cinemaiq-langfuse-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: langfuse
+      POSTGRES_PASSWORD: langfuse
+      POSTGRES_DB: langfuse
+    volumes:
+      - langfuse_postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U langfuse -d langfuse"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - cinemaiq
+
+  langfuse:
+    image: langfuse/langfuse:2.84.0
+    container_name: cinemaiq-langfuse
+    restart: unless-stopped
+    depends_on:
+      langfuse-postgres:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgresql://langfuse:langfuse@langfuse-postgres:5432/langfuse
+      NEXTAUTH_SECRET: local-dev-secret-change-me
+      SALT: local-dev-salt-change-me
+      NEXTAUTH_URL: http://localhost:3000
+      TELEMETRY_ENABLED: "false"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/public/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    networks:
+      - cinemaiq
+
+  # ---- Data ingestion (one-shot, run with: docker compose run --rm data) ----
+  data:
+    <<: *service-defaults
+    container_name: cinemaiq-data
+    build:
+      context: ../..
+      dockerfile: data/Dockerfile
+    volumes:
+      - ../../data/samples:/data/samples:ro
+    environment:
+      CINEMAIQ_SAMPLES_PATH: /data/samples
+    depends_on:
+      qdrant:
+        condition: service_healthy
+    profiles:
+      - ingest
+
+  # ---- Application services ----------------------------------------------
+  api-gateway:
+    <<: *service-defaults
+    container_name: cinemaiq-api-gateway
+    build:
+      context: ../..
+      dockerfile: services/api-gateway/Dockerfile
+    ports:
+      - "8000:8000"
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  retrieval:
+    <<: *service-defaults
+    container_name: cinemaiq-retrieval
+    build:
+      context: ../..
+      dockerfile: services/retrieval/Dockerfile
+    ports:
+      - "8001:8001"
+    volumes:
+      # Persist the HuggingFace model cache across container recreates so we
+      # don't re-download bge-large (~1.3GB) and bge-reranker every restart.
+      - hf_cache:/home/cinemaiq/.cache
+    depends_on:
+      qdrant:
+        condition: service_healthy
+
+  agents:
+    <<: *service-defaults
+    container_name: cinemaiq-agents
+    build:
+      context: ../..
+      dockerfile: services/agents/Dockerfile
+    ports:
+      - "8002:8002"
+    depends_on:
+      retrieval:
+        condition: service_started
+
+  mcp-server:
+    <<: *service-defaults
+    container_name: cinemaiq-mcp-server
+    build:
+      context: ../..
+      dockerfile: services/mcp-server/Dockerfile
+    ports:
+      - "8003:8003"
+
+  inference:
+    <<: *service-defaults
+    container_name: cinemaiq-inference
+    build:
+      context: ../..
+      dockerfile: services/inference/Dockerfile
+    ports:
+      - "8004:8004"
+    # vLLM runs on GPU nodes in K8s; locally the wrapper points at Bedrock or
+    # an external vLLM endpoint. No GPU container is brought up by docker-compose.
+
+networks:
+  cinemaiq:
+    driver: bridge
+
+volumes:
+  qdrant_storage:
+  langfuse_postgres:
+  hf_cache:

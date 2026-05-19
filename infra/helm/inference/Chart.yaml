@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inference
+description: CinemaIQ inference service Helm chart (vLLM + wrapper). Pins to GPU nodes.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

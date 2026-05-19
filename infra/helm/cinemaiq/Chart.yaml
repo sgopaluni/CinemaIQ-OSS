@@ -1,0 +1,29 @@
+apiVersion: v2
+name: cinemaiq
+description: CinemaIQ umbrella chart — bundles the retrieval, agents, and inference services with shared infra deps.
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/charan/cinemaiq
+sources:
+  - https://github.com/charan/cinemaiq
+maintainers:
+  - name: CinemaIQ Contributors
+keywords:
+  - rag
+  - agents
+  - langgraph
+  - mcp
+  - vllm
+  - bedrock
+# Subcharts are wired in Phase 6.
+# dependencies:
+#   - name: retrieval
+#     version: 0.1.0
+#     repository: file://../retrieval
+#   - name: agents
+#     version: 0.1.0
+#     repository: file://../agents
+#   - name: inference
+#     version: 0.1.0
+#     repository: file://../inference

@@ -1,0 +1,88 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+*.egg
+MANIFEST
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# uv
+.venv/
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+
+# Local data dumps (committed samples are in data/samples/ and explicitly tracked)
+data/raw/
+data/processed/
+data/cache/
+
+# Eval reports (one sample is whitelisted)
+evals/reports/*
+!evals/reports/.gitkeep
+!evals/reports/sample-*.md
+
+# Models / large artifacts
+models/
+*.safetensors
+*.bin
+*.gguf
+*.pt
+*.ckpt
+
+# Notebook outputs
+.ipynb_checkpoints/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Docker
+docker-compose.override.yml
+
+# Qdrant / Langfuse local volumes
+qdrant_storage/
+langfuse_data/
+postgres_data/

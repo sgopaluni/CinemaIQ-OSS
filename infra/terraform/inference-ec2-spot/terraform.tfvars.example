@@ -1,0 +1,29 @@
+# Copy to terraform.tfvars and edit. Never commit terraform.tfvars.
+
+aws_region             = "us-east-1"
+instance_type          = "g5.xlarge"
+spot_max_price         = "0.60"   # USD/hr — Spot price for g5.xlarge in us-east-1 is typically $0.30-$0.45
+
+# Image + model
+vllm_image    = "vllm/vllm-openai:gemma4-0505-cu129"
+model_id      = "google/gemma-4-E4B-it"   # ungated, no HF token needed
+vllm_api_key  = "local-dev"               # shared secret, rotate before sharing
+
+# OPTIONAL: only set if you switch model_id to a gated repo.
+hf_token      = ""                        # https://huggingface.co/settings/tokens
+
+# CRITICAL: lock this down to your own IP. The vLLM endpoint accepts API keys
+# but you should not rely on that as the only defense.
+allowed_ingress_cidrs = [
+  # "203.0.113.42/32",
+]
+
+# Optional debugging
+key_pair_name = ""                 # leave blank; use SSM instead
+
+# Tags merged onto every resource
+tags = {
+  Project = "cinemaiq"
+  Phase   = "2"
+  Owner   = ""                     # your name/email
+}

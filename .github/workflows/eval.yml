@@ -1,0 +1,44 @@
+name: eval
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "services/retrieval/**"
+      - "services/agents/**"
+      - "evals/**"
+      - "data/**"
+      - ".github/workflows/eval.yml"
+  workflow_dispatch:
+
+# Phase 5 (Wed May 20) builds out the real eval pipeline. Phase 1 ships the
+# workflow definition so the file path is stable and so secrets can be wired
+# up early.
+
+jobs:
+  ragas-and-llm-judge:
+    name: RAGAS + LLM-judge
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    if: false   # disabled until Phase 5 wires the real harness
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.4.18"
+      - name: Set up Python
+        run: uv python install 3.11
+      - name: Sync workspace
+        run: uv sync --all-packages
+      - name: Run eval
+        env:
+          AWS_REGION: us-east-1
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: uv run python -m cinemaiq.evals.run --golden evals/golden --out evals/reports
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: evals/reports/

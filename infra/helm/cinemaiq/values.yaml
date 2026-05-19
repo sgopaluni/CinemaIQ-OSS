@@ -1,0 +1,23 @@
+# Default values for the cinemaiq umbrella chart.
+# Overridden by infra/helm/values/{dev,prod}.yaml at install time.
+
+global:
+  imageRegistry: ""            # set per-environment, e.g. <account>.dkr.ecr.<region>.amazonaws.com
+  imagePullPolicy: IfNotPresent
+  imagePullSecrets: []
+  serviceAccount:
+    create: true
+    annotations: {}            # IRSA role arn lives here, populated by values/{dev,prod}.yaml
+  ingress:
+    enabled: false             # ALB controller is set up via separate manifest in Phase 6
+    className: alb
+    annotations: {}
+    hosts: []
+
+# Subchart toggles — wired in Phase 6.
+retrieval:
+  enabled: true
+agents:
+  enabled: true
+inference:
+  enabled: true

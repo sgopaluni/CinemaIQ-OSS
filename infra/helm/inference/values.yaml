@@ -1,0 +1,33 @@
+# TODO (Phase 6): vLLM + wrapper Deployment, HPA on vllm_requests_running.
+replicaCount: 1
+image:
+  wrapper:
+    repository: cinemaiq/inference
+    tag: "0.1.0"
+  vllm:
+    repository: vllm/vllm-openai
+    tag: "v0.6.2"
+service:
+  type: ClusterIP
+  port: 8004
+resources:
+  requests:
+    cpu: 2
+    memory: 8Gi
+    nvidia.com/gpu: 1
+  limits:
+    cpu: 4
+    memory: 16Gi
+    nvidia.com/gpu: 1
+nodeSelector:
+  nvidia.com/gpu.present: "true"
+tolerations:
+  - key: nvidia.com/gpu
+    operator: Exists
+    effect: NoSchedule
+hpa:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 3
+  metricName: vllm_requests_running
+  targetAverageValue: 8

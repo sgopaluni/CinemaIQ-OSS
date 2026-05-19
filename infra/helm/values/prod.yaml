@@ -1,0 +1,14 @@
+# Prod environment overrides for the umbrella chart.
+# TODO (Phase 6): tighter resource requests, separate IRSA role, real ingress host.
+global:
+  imageRegistry: ""
+  serviceAccount:
+    annotations: {}
+  ingress:
+    enabled: true
+    className: alb
+    hosts:
+      - host: cinemaiq.example
+        paths:
+          - path: /
+            pathType: Prefix

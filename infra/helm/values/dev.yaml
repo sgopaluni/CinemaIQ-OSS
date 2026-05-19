@@ -1,0 +1,16 @@
+# Dev environment overrides for the umbrella chart.
+# TODO (Phase 6): IRSA role arns, ALB ingress host, ESO ClusterSecretStore name.
+global:
+  imageRegistry: ""   # e.g. <account>.dkr.ecr.us-east-1.amazonaws.com
+  serviceAccount:
+    annotations:
+      # eks.amazonaws.com/role-arn: arn:aws:iam::<account>:role/cinemaiq-dev-irsa
+      {}
+  ingress:
+    enabled: true
+    className: alb
+    hosts:
+      - host: cinemaiq.dev.example
+        paths:
+          - path: /
+            pathType: Prefix
